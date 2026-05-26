@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.mediconnect24x7.ui.theme.*
@@ -26,7 +27,7 @@ import com.example.mediconnect24x7.ui.theme.*
 fun DoctorConsultationScreen(onNavigateToVideoCall: (Doctor) -> Unit = {}) {
     val doctors = remember {
         listOf(
-            Doctor("Dr. Anil Verma", "Cardiologist", 4.9, 18, "Online", 400, "Available now", "AV"),
+            Doctor("Dr. Anil sharma", "Cardiologist", 4.9, 18, "Online", 400, "Available now", "AV"),
             Doctor("Dr. Priya Mehta", "Gynecologist", 4.7, 9, "Offline", 300, "Available at 4 PM", "PM"),
             Doctor("Dr. Rakesh Singh", "Pediatrician", 4.6, 14, "Online", 250, "Available now", "RS"),
             Doctor("Dr. Anjali Gupta", "Dermatologist", 4.8, 11, "Offline", 350, "Available tomorrow", "AG"),
@@ -237,5 +238,13 @@ fun DoctorCard(doctor: Doctor, onNavigateToVideoCall: (Doctor) -> Unit = {}) {
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun DoctorConsultationScreenPreview() {
+    MediConnect24x7Theme {
+        DoctorConsultationScreen()
     }
 }
